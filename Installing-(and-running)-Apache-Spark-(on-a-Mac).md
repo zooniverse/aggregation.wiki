@@ -22,3 +22,22 @@ use Homebrew to install Scala (instructions for installing Homebrew are at the b
 
 The command for starting the stand-alone version of Spark is
 MASTER=spark://localhost:7077 ./spark-shell
+
+Using MongoDB with Hadoop (hopefully to help with Spark)
+* there is a MongoDB-Hadoop connector at
+http://docs.mongodb.org/ecosystem/tutorial/getting-started-with-hadoop/
+the main things are to check out the Git repository at
+git clone https://github.com/mongodb/mongo-hadoop.git
+* You need to use gradle to compile (because there isn't enough software to install already)
+http://www.cerebro.com.au/2013/08/01/java-gradle-install-gradle-in-mac-osx/
+Add this to your .bashrc file
+GRADLE_HOME=/Users/greghines/Downloads/gradle-1.12
+export GRADLE_HOME
+export PATH=$PATH:$GRADLE_HOME/bin
+
+
+
+Using MongoDB with Spark
+http://codeforhire.com/2014/02/18/using-spark-with-mongodb/
+* Install SBT - "brew install sbt"
+* Install mongoDB - "brew install mongodb"
