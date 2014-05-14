@@ -20,4 +20,5 @@ use Homebrew to install Scala (instructions for installing Homebrew are at the b
 (I think after installing Homebrew, you need to run "brew doctor", before you run "brew install scala")
 2. Maven - anything earlier than OS 10.9 should already have maven installed (try "mvn -version" to check) and otherwise, you can install using Homebrew
 
-The script to start Spark is in sbin, not bin.
+The command for starting the stand-alone version of Spark is
+MASTER=spark://localhost:7077 ./spark-shell
