@@ -28,12 +28,11 @@ Using MongoDB with Hadoop (hopefully to help with Spark)
 http://docs.mongodb.org/ecosystem/tutorial/getting-started-with-hadoop/
 the main things are to check out the Git repository at
 git clone https://github.com/mongodb/mongo-hadoop.git
-* You need to use gradle to compile (because there isn't enough software to install already)
-http://www.cerebro.com.au/2013/08/01/java-gradle-install-gradle-in-mac-osx/
-Add this to your .bashrc file
-GRADLE_HOME=/Users/greghines/Downloads/gradle-1.12
-export GRADLE_HOME
-export PATH=$PATH:$GRADLE_HOME/bin
+* Run
+./gradlew jar -Phadoop_version=2.2
+to create the jar files
+(Don't think you actually need gradle to install this)
+
 
 
 
