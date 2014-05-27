@@ -79,4 +79,6 @@ Using objective ground-truth labels created by multiple annotators for improved 
 http://www.sciencedirect.com/science/article/pii/S107731421300129X
 
 Near-Optimally Teaching the Crowd to Classify
-On Actively Teaching the Crowd to Classify
+
+Community-based bayesian aggregation models for crowdsourcing On Actively Teaching the Crowd to Classify
+http://dl.acm.org/citation.cfm?id=2567989
