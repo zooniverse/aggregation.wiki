@@ -69,3 +69,14 @@ Crowd IQ: Measuring the Intelligence of Crowdsourcing Platforms
 https://www.dropbox.com/sh/7z6807apw4se6n8/AAB2s3dIcSTpZVkyoNcE-WKea/WebSci2012.pdf
 - theoretical rates for paying
 
+Dynamic estimation of worker reliability in crowdsourcing for regression tasks: Making it work
+http://www.sciencedirect.com/science/article/pii/S0957417414002097
+
+Learning from multiple annotators: Distinguishing good from random labelers
+http://www.sciencedirect.com/science/article/pii/S016786551300202X
+
+Using objective ground-truth labels created by multiple annotators for improved video classification: A comparative study
+http://www.sciencedirect.com/science/article/pii/S107731421300129X
+
+Near-Optimally Teaching the Crowd to Classify
+On Actively Teaching the Crowd to Classify
