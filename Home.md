@@ -18,6 +18,7 @@ __aggregate__ is the function you call to do the actual aggregation. The functio
 
 workflows = self.workflows
 * which workflows you want to aggregate for the given project. Default is all workflows
+
 subject_set = self.__get_retired_subjects__(workflow_id)
 * for a given project and workflow, what subjects you want to aggregate. Default is all retired subjects in that project/workflow
 
