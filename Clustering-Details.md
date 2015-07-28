@@ -22,3 +22,5 @@ The main function to call to cluster a bunch of markings is \__aggregate__() whi
 raw_markings
 * raw markings as given by \__sort_annotations__
 
+\__aggregate__ loops through every task and shape combination and  for every combination calls \__inner_fit__. This is the function that all the different clustering algorithms must actually implement.
+
