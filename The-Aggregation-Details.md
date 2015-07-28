@@ -5,8 +5,8 @@
 
 3. if there are any classifications tasks, classify with a call to self.\__classify__(raw_classifications,clustering_aggregations,workflow_id,gold_standard_clusters)
 
-Note that classification includes classifying whether a cluster "exists" (true or false positive) and what tool the shape most likely corresponds to. So even if the workflow has only markings, classification may still happen. 
-
 4. Merge the clustering and classification results.
 
 5. If desired store the results to postgres, else return the results.
+
+Note that classification includes classifying whether a cluster "exists" (true or false positive) and what tool the shape most likely corresponds to. So even if the workflow has only markings, classification may still happen. 
