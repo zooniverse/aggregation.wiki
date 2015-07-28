@@ -1,4 +1,5 @@
 \__aggregate__() works as follows:
+
 1. loads the raw markings/classifications with a call to self.\__sort_annotations__(workflow_id,subject_set,expert)
 
 2. if there are any marking tasks, cluster the markings with a call to self.\__cluster__(raw_markings)
