@@ -14,7 +14,7 @@ __aggregate__()
 
 \__migrate__ is used to transfer classifications from postgres over to Cassandra until we can get the classifications going directly to Cassandra.
 
-\_\_aggregate__ is the function you call to do the actual aggregation. The function has the following params (= means default value if none given, note that Python is restrictive in what can be a default value, so the default values given below may be different than what you actually see in the function def'n in the code, in which case the default values are assigned later)
+\_\_aggregate__ is the function you call to do the actual aggregation. The function has the following params (= means default value if none given, note that Python is restrictive in what can be a default value, so the default values given below may be different than what you actually see in the function def'n in the code, in which case the default values are assigned later) (For details of this function [see](https://github.com/zooniverse/aggregation/wiki/The-Aggregation-Details))
 
 workflows = self.workflows
 * which workflows you want to aggregate for the given project. Default is all workflows
