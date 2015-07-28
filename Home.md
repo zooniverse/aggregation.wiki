@@ -12,7 +12,7 @@ There are two main functions in Aggregation
 __migrate__()
 __aggregate__()
 
-__migrate__ is used to transfer classifications from postgres over to Cassandra until we can get the classifications going directly to Cassandra.
+\__migrate__ is used to transfer classifications from postgres over to Cassandra until we can get the classifications going directly to Cassandra.
 
 \_\_aggregate__ is the function you call to do the actual aggregation. The function has the following params (= means default value if none given, note that Python is restrictive in what can be a default value, so the default values given below may be different than what you actually see in the function def'n in the code, in which case the default values are assigned later)
 
@@ -30,3 +30,11 @@ expert = None
 
 store_results = True
 * do we want to store the results back to postgres? Default is yes - if false will return the values instead of storing them. Useful for exploring results (see marmot.py) - still in development.
+
+AggregationAPI maintains connections to the Panoptes API, Postgres and Cassandra. In addition, the two most important instances variables; self.cluster_algs and self.classification_alg
+
+self.cluster_algs
+* is a dictionary which maps from shape to corresponding clustering algorithm. (Note - we cluster based on shape not on tool type.) The dictionary set up means that we can use different clustering algorithms for different shapes.
+
+self.classification_alg
+* what classification algorithm we are going to use. 
