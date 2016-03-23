@@ -1,5 +1,5 @@
 Zooniverse Aggregation Code
-(mostly for Panoptes)
+(mostly for Panoptes; for further details see http://zooniverse-aggregation.readthedocs.org/en/latest/)
 
 The main bit of code is in the algorithms folder. The main code is in the aggregation_api.py file. In aggregation_api.py, there is a class Aggregation. The constructor for Aggregation takes three params
 - project_name
