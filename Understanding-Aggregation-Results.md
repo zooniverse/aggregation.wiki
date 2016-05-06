@@ -19,7 +19,7 @@ mean_agreement,median_agreement - average p() over all labels
 num_users
 
 For marking files other than polygons we have two files.
-The first has the columns:
+The first has one line per cluster (consensus result) and the columns:
 subject_id
 cluster_index - for each subject, each cluster (e.g. each consensus penguin) is assigned a unique id. These are used when there are follow up questions.
 
@@ -35,15 +35,17 @@ There is then a series of columns which give position and, if relevant, size of 
 
 - for ellipses we have x1,y1,r1,r2,theta - where (x1,y1) are the coordinates of the median centre, r1 is the median major axis, r2 is the median minor axis and theta the median rotation. 
 
-p(most_likely_tool) what percentage of users agreed on the most likely tool
-p(true_positive) what percentage of users has markings in this cluster
+p(most_likely_tool) what percentage of markings agreed on the most likely tool
+p(true_positive) what percentage of users who say this subject have markings in this cluster
 num_users - number of users to have seen this subject
 
-The second file is denoted by "_summary" and has the following clusters:
+The second file has one line per subject, is denoted by "_summary" and has the following columns:
 subject_id
-median(...) - the median number of each type of markings made by each user who has seen this subject
-mean_probability,median_probability - average agreement on likely a cluster is to exist (actually represent something)
-mean_tool,median_tool - average agreement on what sort of 'thing' each cluster is
+median(...) - the median number of each type of marking made by each user who has seen this subject
+
+mean_probability,median_probability - mean/median of p(true_positive) for all clusters identified in the subject. If mean_probability is close to 1, (almost) all users who saw the subject marked (almost) all the clusters. If mean probability is low, few users contributed to each cluster. 
+
+mean_tool,median_tool - mean/median of p(most_likely_tool)
 
 For polygons we also have two files have:
 subject_id
