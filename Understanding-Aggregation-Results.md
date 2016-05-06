@@ -1,14 +1,19 @@
+When you request and aggregation export, you'll receive a tar.gz file that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
 
-File(s) summary :
-Each subdirectory corresponds to a different workflow. Each file in a directory corresponds to a task associated with that workflow. Those files are identified by a the task id and a snippet of the instructions given to the users. For follow up questions (those questions associated with a specific marking), we also include the tool id and follow up question id.
+There will be a subdirectory for each workflow within that project, labeled with the workflow ID and the Workflow name (e.g. "84_Fluke_finder__uncropped"). Each workflow directory contains a set of files corresponds to the task within with that workflow. Those files are identified by a the task id and a snippet of the instructions given to the users. 
 
-For question tasks (including those which are follow up questions), which only allow one choice, we have one file. This file has the following columns:
+For question tasks have two files, a main file and a "summary" file. The first file, labeled with the task ID and snippet of instructions and no suffix (e.g. "T3How_much_of_the_animal_is_visible.csv") has the following columns:
 subject_id
-cluster_index (if a follow up question)
-p(...) - percent of users who chose each possible results
+p(...) - a series of columns with one column for each possible answer, providing the percent of users who chose that answer
 num_users - number of users who did this task for the given subject id
 
-The second of which is denoted by "_summary" and has the columns:
+If the question task included a follow up question (e.g. "what colour is the penguin you just marked?"), then it includes an extra column:
+
+cluster_index 
+
+which provides a unique ID for the corresponding marking.
+
+The second file is denoted by "_summary" and has the columns:
 subject_id
 most_likely - the answer with the highest percentage of users that chose each possible result
     (NB If equal then first by index is selected - you should check for this if it is important to you)
