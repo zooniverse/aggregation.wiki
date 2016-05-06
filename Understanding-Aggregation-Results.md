@@ -51,12 +51,13 @@ For polygons we also have two files have:
 subject_id
 cluster_index
 most_likely_tool
-(x,y)...(x_n,y_n) a list (in double quotation marks) giving all the points in the polygon
+area - percentage of the image taken up by that polygon - you may want to throw away the very large or very small ones.
+
+list of xy polygon coordinates - a list (in square brackets) giving all the vertices in the consensus polygon
 
 The second file is denoted by "_summary" has the columns:
-subject_id
-area(...) the area (as a percentage of the whole image) taken up by all polygons of that type.
 
+GREG WHT? WTF!
 
 This directory contains the aggregation results that you requested for your Zooniverse project. The file contains important information to help you understand what is in this directory. If you have any questions, please go the Aggregation talk board on the Zooniverse site.
 
