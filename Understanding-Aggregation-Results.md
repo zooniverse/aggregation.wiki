@@ -23,13 +23,18 @@ The first has the columns:
 subject_id
 cluster_index - for each subject, each cluster (e.g. each consensus penguin) is assigned a unique id. These are used when there are follow up questions.
 
-most_likely_tool - markings are clustered based on shape not on tool. So what tool most likely actually corresponds to this cluster
+most_likely_tool - The clustering routine does not know which labels were applied to markings - e.g. if you offer a penguin marking option and a chick marking option the two will both contribute to the clusters. Most_likely_tool contains the option which reflects the majority. If they are equal the first one by index is selected.
 
-cluster center
-- for points we have x,y
-- for lines we have x1,y1,x2,y2
-- for rectangles we have x1,y1,x2,y2
-- for ellipses we have x1,y1,r1,r2,theta
+There is then a series of columns which give position and, if relevant, size of the consensus results. The exact format depends on the type of marking. 
+
+- for points we have x,y - the median position of the points contributing to the cluster, in pixels with the origin at the top left. 
+
+- for lines we have x1,y1,x2,y2 - a consensus line running from median start point (x1,y1) to median end point (x2,y2)
+
+- for rectangles we have x1,y1,x2,y2 - a consensus rectangle: GREG IS THIS TOP LEFT/BOTTOM RIGHT?
+
+- for ellipses we have x1,y1,r1,r2,theta - where (x1,y1) are the coordinates of the median centre, r1 is the median major axis, r2 is the median minor axis and theta the median rotation. 
+
 p(most_likely_tool) what percentage of users agreed on the most likely tool
 p(true_positive) what percentage of users has markings in this cluster
 num_users - number of users to have seen this subject
