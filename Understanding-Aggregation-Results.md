@@ -1,11 +1,11 @@
-When you request and aggregation export, you'll receive a tar.gz file that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
+When you request and aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
 
-There will be a subdirectory for each workflow within that project, labeled with the workflow ID and the Workflow name (e.g. "84_Fluke_finder__uncropped"). Each workflow directory contains a set of files corresponds to the task within with that workflow. Those files are identified by a the task id and a snippet of the instructions given to the users. 
+There will be a subdirectory for each workflow within that project, labeled with the workflow ID and the workflow name (e.g. "84_Fluke_finder__uncropped"). Each workflow directory contains a set of csv files corresponding to the tasks within with that workflow. These files are identified by a the task id and a snippet of the instructions given to the users. 
 
 For question tasks have two files, a main file and a "summary" file. The first file, labeled with the task ID and snippet of instructions and no suffix (e.g. "T3How_much_of_the_animal_is_visible.csv") has the following columns:
-subject_id
-p(...) - a series of columns with one column for each possible answer, providing the percent of users who chose that answer
-num_users - number of users who did this task for the given subject id
+*subject_id*
+*p(...)* - a series of columns with one column for each possible answer, providing the percent of users who chose that answer
+*num_users* - number of users who did this task for the given subject id
 
 If the question task included a follow up question (e.g. "what colour is the penguin you just marked?"), then it includes an extra column:
 
