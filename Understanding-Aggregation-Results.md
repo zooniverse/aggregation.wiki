@@ -1,29 +1,30 @@
+
 File(s) summary :
 Each subdirectory corresponds to a different workflow. Each file in a directory corresponds to a task associated with that workflow. Those files are identified by a the task id and a snippet of the instructions given to the users. For follow up questions (those questions associated with a specific marking), we also include the tool id and follow up question id.
 
-For classification tasks (including those which are follow up questions), which only allow one choice, we have one file. This file has the following columns:
+For question tasks (including those which are follow up questions), which only allow one choice, we have one file. This file has the following columns:
 subject_id
 cluster_index (if a follow up question)
 p(...) - percent of users who chose each possible results
 num_users - number of users who did this task for the given subject id
 
-For classification tasks which also multiple choices, we have two files. The columns ar:
-subject_id
-cluster_index (if a follow up question)
-p(...) - percent of users who chose each possible results (does not have to add to one)
-num_users - number of users who did this task for the given subject id
-
 The second of which is denoted by "_summary" and has the columns:
 subject_id
-cluster_index
+most_likely - the answer with the highest percentage of users that chose each possible result
+    (NB If equal then first by index is selected - you should check for this if it is important to you)
+p(most_likely) - the perecentage of users who chose this most_likely result 
+shannon_entropy - PUT IN EQUATION
+[cluster_index - if relevant]
 mean_agreement,median_agreement - average p() over all labels
 num_users
 
-For marking files, other than polygons we have two files.
+For marking files other than polygons we have two files.
 The first has the columns:
 subject_id
-cluster_index
+cluster_index - for each subject, each cluster (e.g. each consensus penguin) is assigned a unique id. These are used when there are follow up questions.
+
 most_likely_tool - markings are clustered based on shape not on tool. So what tool most likely actually corresponds to this cluster
+
 cluster center
 - for points we have x,y
 - for lines we have x1,y1,x2,y2
