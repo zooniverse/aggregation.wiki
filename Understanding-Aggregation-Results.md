@@ -1,4 +1,4 @@
-When you request and aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
+When you request an aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
 
 There will be a subdirectory for each workflow within that project, labeled with the workflow ID and the workflow name (e.g. "84_Fluke_finder__uncropped"). Each workflow directory contains a set of csv files corresponding to the tasks within with that workflow. These files are identified by a the task id and a snippet of the instructions given to the users. 
 
