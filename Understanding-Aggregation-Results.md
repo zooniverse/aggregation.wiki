@@ -24,7 +24,7 @@ The second file is denoted by "_summary" and has the columns:
 * most_likely - the answer with the highest percentage of users that chose each possible result
     (NB If equal then first by index is selected - you should check for this if it is important to you)
 * p(most_likely) - the perecentage of users who chose this most_likely result 
-* shannon_entropy - **PUT IN EQUATION**
+* (shannon_entropy)[https://en.wikipedia.org/wiki/Entropy_(information_theory)] - a measure of agreement between users
 * [cluster_index - if relevant]
 * mean_agreement,median_agreement - average p() over all labels
 * num_users
