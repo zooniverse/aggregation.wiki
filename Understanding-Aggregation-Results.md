@@ -1,3 +1,5 @@
+Aggregation is the process of converting the raw user input (classifications,markings,transcriptions etc.) into results that researchers can use. For example, if 5 people see an image and 4 classify that image as containing a zebra, the aggregation engine would report a probability of 0.8 of that image containing a zebra. (The researchers would then need to decide on a threshold, e.g. if the probability is at least 0.8, we accept that the image does indeed contain a zebra. This would obviously involve a tradeoff between missing true positives, e.g. images that actually contain zebras, and including false positives, images that do not have zebras. This sort of trade off could be explored using an [ROC curve] (https://en.wikipedia.org/wiki/Receiver_operating_characteristic) and gold standard data.)
+
 **[Can we define terms: aggregation, clustering, etc. -- or provide a link to a glossary at the end or in a different .md file]**
 
 When you request an aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
