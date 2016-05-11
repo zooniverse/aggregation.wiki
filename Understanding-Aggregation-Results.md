@@ -1,64 +1,66 @@
+[What do we mean by aggregation, clustering, etc. -- or a link to a glossary at the end or in a different .md file]
+
 When you request an aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
 
 There will be a subdirectory for each workflow within that project, labeled with the workflow ID and the workflow name (e.g. "84_Fluke_finder__uncropped"). Each workflow directory contains a set of csv files corresponding to the tasks within with that workflow. These files are identified by a the task id and a snippet of the instructions given to the users. 
 
 For question tasks have two files, a main file and a "summary" file. The first file, labeled with the task ID and snippet of instructions and no suffix (e.g. "T3How_much_of_the_animal_is_visible.csv") has the following columns:
-*subject_id*
-*p(...)* - a series of columns with one column for each possible answer, providing the percent of users who chose that answer
-*num_users* - number of users who did this task for the given subject id
+
+* *subject_id*
+* *p(...)* - a series of columns with one column for each possible answer, providing the percent of users who chose that answer
+* *num_users* - number of users who did this task for the given subject id
 
 If the question task included a follow up question (e.g. "what colour is the penguin you just marked?"), then it includes an extra column:
 
-cluster_index 
+* cluster_index 
 
 which provides a unique ID for the corresponding marking.
 
 The second file is denoted by "_summary" and has the columns:
-subject_id
-most_likely - the answer with the highest percentage of users that chose each possible result
+
+* subject_id
+* most_likely - the answer with the highest percentage of users that chose each possible result
     (NB If equal then first by index is selected - you should check for this if it is important to you)
-p(most_likely) - the perecentage of users who chose this most_likely result 
-shannon_entropy - PUT IN EQUATION
-[cluster_index - if relevant]
-mean_agreement,median_agreement - average p() over all labels
-num_users
+* p(most_likely) - the perecentage of users who chose this most_likely result 
+* shannon_entropy - PUT IN EQUATION
+* [cluster_index - if relevant]
+* mean_agreement,median_agreement - average p() over all labels
+* num_users
 
 For marking files other than polygons we have two files.
 The first has one line per cluster (consensus result) and the columns:
-subject_id
-cluster_index - for each subject, each cluster (e.g. each consensus penguin) is assigned a unique id. These are used when there are follow up questions.
 
-most_likely_tool - The clustering routine does not know which labels were applied to markings - e.g. if you offer a penguin marking option and a chick marking option the two will both contribute to the clusters. Most_likely_tool contains the option which reflects the majority. If they are equal the first one by index is selected.
+* subject_id
+* cluster_index - for each subject, each cluster (e.g. each consensus penguin) is assigned a unique id. These are used when there are follow up questions.
+* most_likely_tool - The clustering routine does not know which labels were applied to markings - e.g. if you offer a penguin marking option and a chick marking option the two will both contribute to the clusters. Most_likely_tool contains the option which reflects the majority. If they are equal the first one by index is selected.
 
 There is then a series of columns which give position and, if relevant, size of the consensus results. The exact format depends on the type of marking. 
 
-- for points we have x,y - the median position of the points contributing to the cluster, in pixels with the origin at the top left. 
+  - for points we have x,y - the median position of the points contributing to the cluster, in pixels with the origin at the top left. **Greg: what kind of clustering algorithm used, how modified etc -- and in general discuss variations on cluster-finding for each marking type below**
+  - for lines we have x1,y1,x2,y2 - a consensus line running from median start point (x1,y1) to median end point (x2,y2)
+  - for rectangles we have x1,y1,x2,y2 - a consensus rectangle: **GREG IS THIS TOP LEFT/BOTTOM RIGHT?**
+  - for ellipses we have x1,y1,r1,r2,theta - where (x1,y1) are the coordinates of the median centre, r1 is the median major axis, r2 is the median minor axis and theta the median rotation. **Greg: theta from what reference point? CCW from +x, for example?**
 
-- for lines we have x1,y1,x2,y2 - a consensus line running from median start point (x1,y1) to median end point (x2,y2)
+Continuing with the rest of the columns:
 
-- for rectangles we have x1,y1,x2,y2 - a consensus rectangle: GREG IS THIS TOP LEFT/BOTTOM RIGHT?
-
-- for ellipses we have x1,y1,r1,r2,theta - where (x1,y1) are the coordinates of the median centre, r1 is the median major axis, r2 is the median minor axis and theta the median rotation. 
-
-p(most_likely_tool) what percentage of markings agreed on the most likely tool
-p(true_positive) what percentage of users who say this subject have markings in this cluster
-num_users - number of users to have seen this subject
+* p(most_likely_tool) what percentage of markings agreed on the most likely tool
+* p(true_positive) what percentage of users who say this subject have markings in this cluster
+* num_users - number of users to have seen this subject
 
 The second file has one line per subject, is denoted by "_summary" and has the following columns:
-subject_id
-median(...) - the median number of each type of marking made by each user who has seen this subject
 
-mean_probability,median_probability - mean/median of p(true_positive) for all clusters identified in the subject. If mean_probability is close to 1, (almost) all users who saw the subject marked (almost) all the clusters. If mean probability is low, few users contributed to each cluster. 
-
-mean_tool,median_tool - mean/median of p(most_likely_tool)
+* subject_id
+* median(...) - the median number of each type of marking made by each user who has seen this subject
+* mean_probability,median_probability - mean/median of p(true_positive) for all clusters identified in the subject. If mean_probability is close to 1, (almost) all users who saw the subject marked (almost) all the clusters. If mean probability is low, few users contributed to each cluster. 
+* mean_tool,median_tool - mean/median of p(most_likely_tool)
 
 For polygons we also have two files have:
-subject_id
-cluster_index
-most_likely_tool
-area - percentage of the image taken up by that polygon - you may want to throw away the very large or very small ones.
 
-list of xy polygon coordinates - a list (in square brackets) giving all the vertices in the consensus polygon
+* subject_id
+* cluster_index
+* most_likely_tool
+* area - percentage of the image taken up by that polygon - you may want to throw away the very large or very small ones.
+* list of xy polygon coordinates - a list (in square brackets) giving all the vertices in the consensus polygon
 
 The second file is denoted by "_summary" has the columns:
 
