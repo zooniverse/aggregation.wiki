@@ -1,4 +1,4 @@
-[What do we mean by aggregation, clustering, etc. -- or a link to a glossary at the end or in a different .md file]
+**[Can we define terms: aggregation, clustering, etc. -- or provide a link to a glossary at the end or in a different .md file]**
 
 When you request an aggregation export, you'll receive a tar.gz file (with a long, meaningless name) that you'll need to unpack. The unpacked directory will be labeled with your project ID. 
 
@@ -22,7 +22,7 @@ The second file is denoted by "_summary" and has the columns:
 * most_likely - the answer with the highest percentage of users that chose each possible result
     (NB If equal then first by index is selected - you should check for this if it is important to you)
 * p(most_likely) - the perecentage of users who chose this most_likely result 
-* shannon_entropy - PUT IN EQUATION
+* shannon_entropy - **PUT IN EQUATION**
 * [cluster_index - if relevant]
 * mean_agreement,median_agreement - average p() over all labels
 * num_users
@@ -64,7 +64,7 @@ For polygons we also have two files have:
 
 The second file is denoted by "_summary" has the columns:
 
-GREG WHT? WTF!
+**fill in column definitions**
 
 This directory contains the aggregation results that you requested for your Zooniverse project. The file contains important information to help you understand what is in this directory. If you have any questions, please go the Aggregation talk board on the Zooniverse site.
 
